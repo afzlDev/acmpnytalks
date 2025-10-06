@@ -1,0 +1,264 @@
+.mainCntnt {
+  height: 100vh;
+  overflow: hidden; /* prevent jump scroll */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0d0d0d;
+}
+
+.cntnt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
+
+.txtArea {
+  border: 0;
+  border-radius: 20px;
+  padding: 10px;
+  box-shadow: 0px 0px 15px rgba(0,0,0,.25);
+  transition: box-shadow 0.3s ease, background 0.3s ease; /* remove height transition */
+  letter-spacing: 1px;
+  resize: none;
+  width: 400px;
+  height: 200px;
+  align-items: flex-start;
+}
+
+.tooltip {
+  opacity: 0;
+  transition: opacity 0.15s ease-in-out;
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.txtArea:hover + .tooltip {
+  opacity: 1;
+}
+
+.btn1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background-color: #fff;
+  cursor: pointer;
+  color: #000;
+  font-family: ModelicaBold, sans-serif;
+  letter-spacing: 1.5px;
+  box-shadow: 0 6px #999;
+  transition: all 0.3s ease;
+}
+
+.btn1:active {
+  box-shadow: 0 5px #666;
+  transform: translateY(4px);
+}
+
+.btnImg {
+  margin-left: 10px;
+  width: 0;
+  opacity: 0;
+  transition: all 0.5s ease;
+}
+
+.btn1:hover .btnImg {
+  width: 20px;
+  opacity: 1;
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.backBtn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: absolute;
+  top: 20px;
+  left: 10px;
+}
+
+.backBtn:hover {
+  color: #aaa;
+}
+
+.dropdownWrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.dropdown {
+  background: #1e1e1e;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  outline: none;
+  font-size: 14px;
+  min-width: 250px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dropdown:hover {
+  border-color: #555;
+}
+
+.step2Main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}
+
+.stepTitle {
+  color: #fff;
+  margin: 20px 0 12px;
+  font-family: ModalicaBold, sans-serif;
+  letter-spacing: 1px;
+}
+
+.help{
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .5s ease;
+}
+
+.help:hover {
+  background-color: #1e1e1e;
+  border: 1px solid #555;
+  cursor: pointer;
+  border-radius: 25px;
+}
+
+@media (max-width: 768px) {
+  .txtArea {
+    width: 90%;
+    height: 160px;
+  }
+
+  .showHelp {
+    position: absolute;
+    top: 40px;
+    font-size: 0px;
+    line-height: 1.5;
+    left: 0;
+  }
+
+  .stepTitle {
+    font-size: 1.2rem;
+    text-align: center;
+  }
+
+  .btn1 {
+    width: 90%;
+    font-size: 0.9rem;
+  }
+
+  .dropdown {
+    min-width: 200px;
+  }
+
+  .quotaModalBackdrop > div {
+    width: 90% !important;
+    padding: 25px !important;
+  }
+
+  .audio-controls {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+@media (max-width: 480px) {
+  .txtArea {
+    height: 140px;
+  }
+
+  .stepTitle {
+    font-size: 1rem;
+  }
+
+  .btn1 {
+    font-size: 0.8rem;
+    padding: 8px;
+  }
+
+  .showHelp {
+    top: 35px;
+    font-size: 9px;
+    width: 90%;
+    line-height: 1.5;
+    left: 0;
+  }
+
+  .dropdown {
+    min-width: 150px;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .txtArea {
+    height: 120px;
+  }
+
+  .btn1 {
+    font-size: 0.7rem;
+    padding: 6px;
+  }
+
+  .stepTitle {
+    font-size: 0.9rem;
+  }
+
+  .dropdown {
+    min-width: 120px;
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+
+  .showHelp {
+    top: 30px;
+    font-size: 8px;
+    width: 90%;
+    line-height: 1.4;
+    left: 0;
+  }
+  
+}
