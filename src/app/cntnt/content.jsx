@@ -56,7 +56,7 @@ export default function Content() {
       setLoading(true);
       if (audioUrl) { URL.revokeObjectURL(audioUrl); setAudioUrl(null); }
 
-      const res = await fetch("http://localhost:5000/api/tts", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/tts`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text, voice: selectedModel }),
