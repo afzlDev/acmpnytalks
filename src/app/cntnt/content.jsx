@@ -31,7 +31,7 @@ export default function Content() {
   useEffect(() => {
     const fetchModels = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/models");
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/models`);
         const data = await res.json();
         if (data.voices?.length > 0) {
           setModels(data.voices);
