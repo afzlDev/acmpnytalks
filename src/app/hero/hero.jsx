@@ -62,7 +62,7 @@ export default function Hero() {
 
       {/* SEO description for search engines */}
       <div className="heroDesc">
-        <h2>Free Text to Speech for ALL Languages 🇮🇳</h2>
+        <h2>Free Text to Speech for ALL Languages</h2>
         <p>
           No sign-up required.
         </p>
