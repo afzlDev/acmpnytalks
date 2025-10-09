@@ -76,54 +76,58 @@ export default function Content() {
     };
   }, [audioUrl]);
 
-  const debouncedSpeak = useCallback(
-    debounce(async (text) => {
-      if (!text) {
-        toast.error("⚠️ Please enter some text");
+const debouncedSpeak = useCallback(
+  debounce(async (text) => {
+    if (!text) {
+      toast.error("⚠️ Please enter some text");
+      return;
+    }
+    try {
+      setLoading(true);
+      if (audioUrl) {
+        URL.revokeObjectURL(audioUrl);
+        setAudioUrl(null);
+      }
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/tts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, voice: selectedModel }),
+      });
+      if (res.status === 429) {
+        const err = await res.json().catch(() => ({}));
+        setQuotaModal({ visible: true, message: err.message || "Rate limit reached.", options: err.options || {} });
         return;
       }
-      try {
-        setLoading(true);
-        if (audioUrl) {
-          URL.revokeObjectURL(audioUrl);
-          setAudioUrl(null);
-        }
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/tts`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text, voice: selectedModel }),
+      if (res.status === 403) {
+        const err = await res.json().catch(() => ({}));
+        setQuotaModal({
+          visible: true,
+          message: `🚫 Monthly quota reached. This project has used ${err.used?.toLocaleString?.() || err.used} of ${err.limit?.toLocaleString?.() || err.limit} free characters for ${err.month}. Please wait until next month or support us to continue.`,
+          options: { donate: true }
         });
-        if (res.status === 429) {
-          const err = await res.json().catch(() => ({}));
-          setQuotaModal({ visible: true, message: err.message || "Rate limit reached.", options: err.options || {} });
-          return;
-        }
-        if (res.status === 403) {
-          const err = await res.json().catch(() => ({}));
-          setQuotaModal({
-            visible: true,
-            message: `🚫 Monthly quota reached. This project has used ${err.used?.toLocaleString?.() || err.used} of ${err.limit?.toLocaleString?.() || err.limit} free characters for ${err.month}. Please wait until next month or support us to continue.`,
-            options: { donate: true }
-          });
-          return;
-        }
-        if (!res.ok) {
-          const errData = await res.json().catch(() => ({}));
-          throw new Error(errData.error || "Unknown error");
-        }
-        const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
-        setAudioUrl(url);
-        toast.success("✅ Audio generated!", { duration: 2000 });
-      } catch (err) {
-        console.error("Speak error:", err);
-        toast.error(`⚠️ Speech failed: ${err.message}`, { duration: 3000 });
-      } finally {
-        setLoading(false);
+        return;
       }
-    }, 1000),
-    [audioUrl, selectedModel]
-  );
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error || "Unknown error");
+      }
+      const blob = await res.blob();
+      console.log("Blob received - size:", blob.size, "type:", blob.type);
+      if (blob.size === 0) {
+        throw new Error("Empty audio file received");
+      }
+      const url = URL.createObjectURL(blob);
+      setAudioUrl(url);
+      toast.success("✅ Audio generated!", { duration: 2000 });
+    } catch (err) {
+      console.error("Speak error:", err);
+      toast.error(`⚠️ Speech failed: ${err.message}`, { duration: 3000 });
+    } finally {
+      setLoading(false);
+    }
+  }, 1000),
+  [audioUrl, selectedModel]
+);
 
   async function handleWatchAd() {
     try {
