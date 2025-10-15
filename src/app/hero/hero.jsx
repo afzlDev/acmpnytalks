@@ -56,16 +56,16 @@ useEffect(() => {
         ))}
       </h1>
 
-      <h1 className="heroH2">
+      <h2 className="heroH2">
         {ttsText.split('').map((char, i) => (
           <span key={i} ref={(el) => (ttsRef.current[i] = el)}>
             {char}
           </span>
         ))}
-      </h1>
+      </h2>
 
       <div className="heroDesc">
-        <h2>Free Text to Speech for All Languages</h2>
+        <h3>Free Text to Speech for All Languages</h3>
         <p>Powered by a.cmpny TTS — no sign-up required.</p>
       </div>
 
