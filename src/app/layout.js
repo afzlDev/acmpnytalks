@@ -89,7 +89,7 @@ export default function RootLayout({ children }) {
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', 'YOUR_GA_TRACKING_ID');
+              gtag('config', 'G-J5N5SDXK19');
             `,
           }}
         />
