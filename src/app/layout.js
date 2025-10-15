@@ -81,18 +81,17 @@ export default function RootLayout({ children }) {
 
         {/* Google Analytics */}
         <Script
-          async src="https://www.googletagmanager.com/gtag/js?id=G-J5N5SDXK19"
-        ></Script>
-        <Script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-J5N5SDXK19');
-            `,
-          }}
+          src="https://www.googletagmanager.com/gtag/js?id=G-J5N5SDXK19"
+          strategy="afterInteractive"
         />
+        <Script id="ga-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-J5N5SDXK19');
+          `}
+        </Script>
 
         {/* JSON-LD Structured Data */}
         <Script
