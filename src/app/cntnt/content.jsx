@@ -184,7 +184,7 @@ export default function Content() {
 
         {step === 2 && (
           <div className="step2Main fade-in">
-            <button className="backBtn" onClick={() => setStep(1)}>
+            <button className="backBtn1" onClick={() => setStep(1)}>
               <ArrowLeft size={18} /> Back
             </button>
             <h2 className="stepTitle">Select Voice & Language</h2>
@@ -201,14 +201,17 @@ export default function Content() {
                   <strong>Choosing a voice</strong>
                   <div>
                     • Pick a voice whose locale matches your target language.<br />
+                    • for example, use "Hindi" voices for hi IN text.<br />
+                    • Voices marked "Neural" usually sound more natural.<br />
+                    • Some voices support multiple languages.<br />
                     • If a voice fails to play, try another for the same locale.
                   </div>
-                  <button onClick={() => setShowHelp(false)}>Close</button>
+                  <button style={{borderRadius:"5px", fontFamily:"ModelikaRegular,sans-serif", fontWeight:"10px"}} onClick={() => setShowHelp(false)}>Close</button>
                 </div>
               )}
             </div>
 
-            <div className="btn" style={{ marginTop: "25px" }}>
+            <div className="btn">
               {!audioUrl ? (
                 <button className="btn1" onClick={() => debouncedSpeak(txtArea)} disabled={loading}>
                   {loading ? "⏳ Generating..." : "▶ Generate Audio"}
@@ -228,14 +231,14 @@ export default function Content() {
         {quotaModal.visible && (
           <div className="quotaModalBackdrop">
             <div className="quotaModalContent">
-              <h2 className="quotaModalTitle">Limit Reached</h2>
+              <h2 className="quotaModalTitle" style={{color:"#fff"}}>Limit Reached</h2>
               <p className="quotaModalText">{quotaModal.message}</p>
               <div style={{ display: "flex", flexDirection: "column", gap: "12px", alignItems: "center" }}>
                 {quotaModal.options.watch_ad && <button onClick={handleWatchAd} className="quotaModalBtn">🎬 Watch a short ad</button>}
                 <button onClick={handleDonate} className="quotaModalDonateBtn">💚 Support & Continue</button>
                 <button onClick={() => setQuotaModal({ visible: false })} className="quotaModalCloseBtn">Close</button>
               </div>
-              <p className="quotaModalText" style={{ fontSize: 13, color: "#888", marginTop: 25 }}>Supporting helps keep this TTS free and online for everyone 🌍</p>
+              <p className="modalFooter" style={{ fontSize: 13, color: "#888", marginTop: 25 }}>Supporting helps keep this TTS free and online for everyone 🌍</p>
             </div>
           </div>
         )}

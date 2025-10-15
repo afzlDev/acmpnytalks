@@ -1,57 +1,81 @@
+/* === HERO BASE === */
 .hero {
-  font-family: ModalikaRegular, sans-serif;
+  position: relative;
   height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
-  background: #0d0d0d; /* optional, modern dark background */
   overflow: hidden;
+  background: linear-gradient(180deg, #0d0d0d 0%, #0a0a0a 100%);
+  font-family: ModalikaRegular, sans-serif;
+  color: #fff;
 }
 
+/* === BLUR BACKGROUND LAYER === */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 13, 13, 0.6);
+  backdrop-filter: blur(15px);
+  z-index: 1;
+}
+
+/* === TEXT LAYERS === */
 .heroH1,
 .heroH2 {
-  -webkit-font-smoothing: antialiased;
-  font-smooth: always;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  color: white;
   position: absolute;
   display: flex;
   justify-content: center;
   align-items: center;
-  letter-spacing: 0.05em;
-  transition: all 0.3s ease;
-  font-size: clamp(2.5rem, 7vw, 5rem);
-}
-
-/* Default large screen size */
-.heroH1,
-.heroH2 {
-  font-size: 5rem;
   font-weight: 800;
+  letter-spacing: 0.05em;
+  font-size: clamp(2.2rem, 7vw, 5rem);
+  z-index: 2;
+  transition: all 0.3s ease;
+  text-transform: lowercase;
 }
 
+/* Subtle glow effect */
+.heroH1 span,
+.heroH2 span {
+  display: inline-block;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+/* === DESCRIPTION === */
 .heroDesc {
   position: absolute;
   bottom: 50px;
   width: 100%;
   text-align: center;
-  color: #ccc;
-  font-size: 1.2rem;
+  color: #ddd;
+  font-size: 1.1rem;
   letter-spacing: 0.03em;
+  z-index: 2;
+  backdrop-filter: blur(8px);
+  padding: 10px 0;
 }
 
-.heroDesc h2{
-  font-weight: 1.4rem;
-  margin-bottom: .5rem;
+.heroDesc h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  background: linear-gradient(90deg, #00ff99, #00ccff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* Tablet screens */
+/* === RESPONSIVE DESIGN === */
+
+/* Tablet */
 @media (max-width: 1024px) {
   .heroH1,
   .heroH2 {
-    font-size: 3.5rem;
+    font-size: 4rem;
+  }
+  .heroDesc {
+    font-size: 1rem;
   }
 }
 
@@ -59,8 +83,12 @@
 @media (max-width: 768px) {
   .heroH1,
   .heroH2 {
-    font-size: 2.8rem;
+    font-size: 3rem;
     letter-spacing: 0.04em;
+  }
+  .heroDesc {
+    bottom: 40px;
+    font-size: 0.95rem;
   }
 }
 
@@ -68,7 +96,23 @@
 @media (max-width: 480px) {
   .heroH1,
   .heroH2 {
-    font-size: 2.2rem;
+    font-size: 3rem;
     letter-spacing: 0.02em;
+  }
+  .heroDesc {
+    bottom: 30px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Ultra small devices */
+@media (max-width: 320px) {
+  .heroH1,
+  .heroH2 {
+    font-size: 2.5rem;
+  }
+  .heroDesc {
+    bottom: 20px;
+    font-size: 0.75rem;
   }
 }
