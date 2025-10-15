@@ -81,8 +81,7 @@ export default function RootLayout({ children }) {
 
         {/* Google Analytics */}
         <Script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-J5N5SDXK19"
+          async src="https://www.googletagmanager.com/gtag/js?id=G-J5N5SDXK19"
         ></Script>
         <Script
           dangerouslySetInnerHTML={{
@@ -96,7 +95,7 @@ export default function RootLayout({ children }) {
         />
 
         {/* JSON-LD Structured Data */}
-        <script
+        <Script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
