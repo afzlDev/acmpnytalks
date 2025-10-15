@@ -98,6 +98,7 @@ export default function RootLayout({ children }) {
 
         {/* JSON-LD Structured Data */}
         <Script
+          id="JSON-LD"
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
