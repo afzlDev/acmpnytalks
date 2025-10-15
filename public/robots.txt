@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://acmpny.in
+
+# Sitemaps
+Sitemap: https://acmpny.in/sitemap.xml
