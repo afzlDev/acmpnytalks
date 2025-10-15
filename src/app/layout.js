@@ -79,20 +79,14 @@ export default function RootLayout({ children }) {
         <meta name="twitter:image" content={metadata.twitter.images[0]} />
 
         {/* Google Analytics */}
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA_TRACKING_ID"
-        ></script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-J5N5SDXK19');
-            `,
-          }}
-        />
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-J5N5SDXK19"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', 'G-J5N5SDXK19');
+        </script>
 
         {/* JSON-LD Structured Data */}
         <script
