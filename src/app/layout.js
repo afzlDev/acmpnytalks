@@ -1,7 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/next";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,8 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata = {
   title: "Free Text to Speech | Malayalam, Bangla, Tamil & More - a.cmpny",
   description:
-    "Convert text to natural AI voices in Malayalam, Bangla, Tamil, Hindi, Telugu, and more Indian languages instantly."
-,
+    "Convert text to natural AI voices in Malayalam, Bangla, Tamil, Hindi, Telugu, and more Indian languages instantly.",
   keywords: [
     "text to speech malayalam",
     "bangla tts",
@@ -60,7 +59,6 @@ export default function RootLayout({ children }) {
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#0d0d0d" />
         <link rel="canonical" href="https://acmpny.in" />
-        <meta name="description" content={metadata.description} />
         <meta name="keywords" content={metadata.keywords.join(", ")} />
 
         {/* Open Graph */}
@@ -117,7 +115,9 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
+        {/* Main H1 should be in the page content, not layout */}
         {children}
+
         <SpeedInsights />
         <Analytics />
       </body>
