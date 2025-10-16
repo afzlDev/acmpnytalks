@@ -5,4 +5,4 @@ Allow: /
 Host: https://acmpny.in
 
 # Sitemaps
-Sitemap: https://acmpny.in/sitemap.xml
+Sitemap: https://acmpny.in/sitemap-v2.xml
