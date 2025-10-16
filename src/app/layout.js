@@ -2,7 +2,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
-import Script from "next/script";
 import Head from "next/head";
 
 const geistSans = Geist({
@@ -81,12 +80,11 @@ export default function RootLayout({ children }) {
         <meta name="twitter:image" content={metadata.twitter.images[0]} />
 
         {/* Google Analytics */}
-        <Script
+        <script
           src="https://www.googletagmanager.com/gtag/js?id=G-J5N5SDXK19"
           strategy="afterInteractive"
         />
-        <Script
-          id="google-analytics"       // <-- required
+        <script
           strategy="afterInteractive"
         >
           {`
@@ -95,11 +93,10 @@ export default function RootLayout({ children }) {
             gtag('js', new Date());
             gtag('config', 'G-J5N5SDXK19');
           `}
-        </Script>
+        </script>
 
         {/* JSON-LD Structured Data */}
-        <Script
-          id="JSON-LD"
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
