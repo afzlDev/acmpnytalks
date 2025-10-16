@@ -22,7 +22,7 @@ export default function Content() {
 
   const containerRef = useRef(null);
   const textareaRef = useRef(null);
-  const MAX_LENGTH = 800;
+  // const MAX_LENGTH = 800;
   const VOICES_CACHE_KEY = 'voices_cache';
 
   // Fetch voices
@@ -165,7 +165,6 @@ export default function Content() {
         {step === 1 && (
           <>
             <textarea
-              maxLength={MAX_LENGTH}
               ref={textareaRef}
               value={txtArea}
               onChange={(e) => { setTxt(e.target.value); if (audioUrl) { URL.revokeObjectURL(audioUrl); setAudioUrl(null); } }}
