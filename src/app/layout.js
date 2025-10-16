@@ -3,6 +3,7 @@ import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
+import Head from "next/head";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -55,7 +56,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <head>
+      <Head>
         {/* Basic SEO */}
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#0d0d0d" />
@@ -116,7 +117,7 @@ export default function RootLayout({ children }) {
             }),
           }}
         />
-      </head>
+      </Head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         {/* Main H1 should be in the page content, not layout */}
         {children}
