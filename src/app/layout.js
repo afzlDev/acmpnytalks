@@ -2,7 +2,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
-import Head from "next/head";
 import Script from "next/script";
 
 const geistSans = Geist({
@@ -86,6 +85,7 @@ export default function RootLayout({ children }) {
           strategy="afterInteractive"
         />
         <Script
+          id="google-analytics"       // <-- required
           strategy="afterInteractive"
         >
           {`
@@ -98,6 +98,7 @@ export default function RootLayout({ children }) {
 
         {/* JSON-LD Structured Data */}
         <Script
+          id="JSON-LD"
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
