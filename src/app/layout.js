@@ -27,6 +27,10 @@ export const metadata = {
     "ai voice india",
     "free tts tool",
     "text to audio converter",
+    "tts maker",
+    "online text to speech",
+    "tts",
+    
   ],
   openGraph: {
     title: "Free Text to Speech in Indian Languages - a.cmpny",
