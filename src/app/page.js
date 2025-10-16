@@ -1,4 +1,5 @@
 import Content from "./cntnt/content";
+import Footer from "./components/Footer";
 import Hero from "./hero/hero";
 import styles from "./page.module.css";
 
@@ -7,6 +8,7 @@ export default function Home() {
     <div className={styles.home}>
       <Hero/>
       <Content/>
+      <Footer/>
     </div>
   );
 }
