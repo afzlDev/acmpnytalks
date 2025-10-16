@@ -22,7 +22,10 @@ export default function Content() {
 
   const containerRef = useRef(null);
   const textareaRef = useRef(null);
-  // const MAX_LENGTH = 800;
+
+  const MAX_LENGTH = 800; // Max text length limit
+  const ENABLE_MAX_LENGTH = false; // Toggle when traffic grows
+
   const VOICES_CACHE_KEY = 'voices_cache';
 
   // Fetch voices
@@ -145,10 +148,15 @@ export default function Content() {
   }
 
   const handleDonate = () => setDonateModal(true);
+
   const handleNext = () => {
     const input = txtArea.trim();
     if (!input) return toast.error("⚠️ Please enter some text", { duration: 2000 });
-    if (input.length > MAX_LENGTH) return toast.error(`⚠️ Text too long! Limit is ${MAX_LENGTH} characters.`);
+
+    if (ENABLE_MAX_LENGTH && input.length > MAX_LENGTH) {
+      return toast.error(`⚠️ Text too long! Limit is ${MAX_LENGTH} characters.`);
+    }
+
     setStep(2);
   };
 
@@ -173,7 +181,7 @@ export default function Content() {
             />
             <span className="tooltip">💡 Tip: Use your language’s script (e.g., हिंदी, മലയാളം, தமிழ்) for best results.</span>
             <div className="btn">
-              <button className="btn1" onClick={handleNext}>
+              <button type="button" className="btn1" onClick={handleNext}>
                 Next
                 <Image className="btnImg" src={double_arrow} alt="double_arrow" />
               </button>
