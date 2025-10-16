@@ -3,6 +3,7 @@ import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import Head from "next/head";
+import Script from "next/script";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -55,7 +56,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <Head>
+      <head>
         {/* Basic SEO */}
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#0d0d0d" />
@@ -80,11 +81,11 @@ export default function RootLayout({ children }) {
         <meta name="twitter:image" content={metadata.twitter.images[0]} />
 
         {/* Google Analytics */}
-        <script
+        <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-J5N5SDXK19"
           strategy="afterInteractive"
         />
-        <script
+        <Script
           strategy="afterInteractive"
         >
           {`
@@ -93,10 +94,10 @@ export default function RootLayout({ children }) {
             gtag('js', new Date());
             gtag('config', 'G-J5N5SDXK19');
           `}
-        </script>
+        </Script>
 
         {/* JSON-LD Structured Data */}
-        <script
+        <Script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
@@ -114,7 +115,7 @@ export default function RootLayout({ children }) {
             }),
           }}
         />
-      </Head>
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         {/* Main H1 should be in the page content, not layout */}
         {children}
