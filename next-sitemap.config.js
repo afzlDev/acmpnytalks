@@ -1,5 +1,3 @@
-// next-sitemap.config.js
-/** @type {import('next-sitemap').IConfig} */
 module.exports = {
   siteUrl: "https://acmpny.in",
   generateRobotsTxt: true,
@@ -10,14 +8,11 @@ module.exports = {
 
   robotsTxtOptions: {
     policies: [
-      {
-        userAgent: "*",
-        allow: "/",
-      },
+      { userAgent: "*", allow: "/" },
     ],
-    host: "acmpny.in",
+    host: "acmpny.in", // ✅ no protocol
     additionalSitemaps: [
-      "https://acmpny.in/sitemap-v2.xml", // new sitemap
+      "https://acmpny.in/sitemap-v2.xml", // only your active sitemap
     ],
   },
 };
