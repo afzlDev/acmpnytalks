@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Host
-Host: https://acmpny.in
+Host: cdacmpny.in
 
 # Sitemaps
 Sitemap: https://acmpny.in/sitemap-v2.xml
