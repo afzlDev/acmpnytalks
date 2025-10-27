@@ -12,7 +12,7 @@ module.exports = {
     ],
     host: "acmpny.in", // ✅ no protocol
     additionalSitemaps: [
-      "https://acmpny.in/sitemap-v2.xml", // only your active sitemap
+      "https://acmpny.in/sitemap.xml", // only your active sitemap
     ],
   },
 };
